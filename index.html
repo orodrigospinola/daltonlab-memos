@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEMO #002 — Dalton Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #05090F;
+      --surface:       #080E1A;
+      --surface-up:    #0C1422;
+      --border:        #152030;
+      --border-hi:     #1C2E48;
+      --teal:          #1A96B0;
+      --teal-bright:   #22B8D4;
+      --teal-glow:     rgba(26, 150, 176, 0.28);
+      --teal-dim:      rgba(26, 150, 176, 0.10);
+      --teal-faint:    rgba(26, 150, 176, 0.05);
+      --text:          #C8D2DF;
+      --text-bright:   #E5EBF4;
+      --text-dim:      #697A90;
+      --text-faint:    #2D3A4E;
+      --serif-d:       'Cormorant Garamond', Georgia, serif;
+      --serif-b:       'Source Serif 4', Georgia, serif;
+      --mono:          'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    html { font-size: 18px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--serif-b);
+      font-weight: 300;
+      line-height: 1.78;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 15% 0%, rgba(26,150,176,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 85% 100%, rgba(26,150,176,0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Fine grid texture */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 56px 120px;
+    }
+
+    /* ═══════════════════ HEADER ═══════════════════ */
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 28px;
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      animation: fadeDown 0.9s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    .doc-header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      box-shadow: 0 0 8px var(--teal-glow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 7px;
+    }
+
+    .brand-name {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .doc-meta { text-align: right; }
+
+    .memo-number {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--teal);
+      text-shadow: 0 0 20px var(--teal-glow);
+    }
+
+    .memo-date {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.60rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--text-faint);
+      margin-top: 5px;
+    }
+
+    /* ═══════════════════ BODY TEXT ═══════════════════ */
+    p {
+      font-size: 1rem;
+      line-height: 1.82;
+      color: var(--text);
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    strong {
+      font-family: var(--serif-d);
+      font-weight: 600;
+      font-size: 1.05em;
+      color: var(--text-bright);
+    }
+
+    em { font-style: italic; color: var(--text-bright); }
+
+    /* ═══════════════════ SALUTATION ═══════════════════ */
+    .salutation {
+      font-family: var(--serif-d);
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: var(--text-bright);
+      line-height: 1;
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ═══════════════════ SECTION HEADINGS ═══════════════════ */
+    h2 {
+      font-family: var(--serif-d);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: 0 0 28px;
+      position: relative;
+      padding-bottom: 18px;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 36px;
+      height: 1px;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal-glow);
+      transition: width 0.6s ease;
+    }
+
+    .section-block:hover h2::after,
+    .section-block.visible h2::after {
+      width: 56px;
+    }
+
+    /* ═══════════════════ SECTION BLOCKS ═══════════════════ */
+    .section-block {
+      margin-top: 64px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .section-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .opening {
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    /* ═══════════════════ PULL QUOTES ═══════════════════ */
+    .pull-quote {
+      margin: 52px -28px;
+      padding: 44px 52px;
+      background: var(--teal-faint);
+      border-left: 2px solid var(--teal);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--serif-d);
+      font-style: italic;
+      font-size: 1.80rem;
+      font-weight: 300;
+      line-height: 1.38;
+      color: var(--text-bright);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .pull-quote.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -20px;
+      left: 40px;
+      font-family: var(--serif-d);
+      font-size: 9rem;
+      font-weight: 700;
+      color: var(--teal);
+      opacity: 0.08;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pull-quote.sm {
+      font-size: 1.25rem;
+      padding: 32px 44px;
+      margin: 40px -16px;
+    }
+
+    /* ═══════════════════ INNER QUOTE (in highlight) ═══════════════════ */
+    .inner-quote {
+      font-family: var(--serif-d);
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--text-bright);
+      text-align: center;
+      margin: 40px 0 44px;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    .inner-quote::before,
+    .inner-quote::after {
+      content: '';
+      display: block;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      margin: 20px auto;
+      width: 80%;
+      box-shadow: 0 0 10px var(--teal-glow);
+    }
+
+    /* ═══════════════════ EMPHASIS BLOCKS ═══════════════════ */
+    .emphasis-block {
+      padding: 24px 28px 24px 32px;
+      margin: 28px 0;
+      background: var(--surface-up);
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
+      position: relative;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .emphasis-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .emphasis-block::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--teal);
+      border-radius: 6px 0 0 6px;
+      box-shadow: 0 0 12px var(--teal-glow);
+    }
+
+    .emphasis-block:hover {
+      border-color: var(--teal);
+      background: var(--teal-dim);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .emphasis-label {
+      display: block;
+      font-family: var(--serif-d);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .emphasis-block p {
+      margin-bottom: 0;
+      font-size: 0.94rem;
+      color: var(--text-dim);
+      line-height: 1.72;
+    }
+
+    /* ═══════════════════ LISTS ═══════════════════ */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 28px;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.75;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    ul li.visible { opacity: 1; transform: translateY(0); }
+
+    ul li:nth-child(1) { transition-delay: 0.05s; }
+    ul li:nth-child(2) { transition-delay: 0.12s; }
+    ul li:nth-child(3) { transition-delay: 0.19s; }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--teal);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+
+    /* ═══════════════════ SECTION HIGHLIGHT ═══════════════════ */
+    .section-highlight {
+      margin: 72px -56px;
+      padding: 64px 56px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-highlight::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--teal) 30%, var(--teal-bright) 50%, var(--teal) 70%, transparent 100%);
+      box-shadow: 0 0 20px var(--teal-glow);
+    }
+
+    .section-highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-hi), transparent);
+    }
+
+    /* Watermark D */
+    .section-highlight .watermark {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--serif-d);
+      font-size: 28rem;
+      font-weight: 700;
+      color: rgba(26,150,176,0.025);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .section-highlight h2 { margin-top: 0; }
+
+    /* ═══════════════════ DUALITY COMPARISON ═══════════════════ */
+    .duality {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 0;
+      margin: 40px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .duality.visible { opacity: 1; transform: translateY(0); }
+
+    .duality-card {
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .duality-card.mercenario {
+      background: var(--surface);
+      filter: saturate(0.4);
+      opacity: 0.55;
+    }
+
+    .duality-card.missionario {
+      background: var(--teal-dim);
+      border-color: var(--teal);
+      box-shadow: 0 0 40px rgba(26,150,176,0.12), inset 0 0 30px rgba(26,150,176,0.04);
+    }
+
+    .duality-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.60rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-hi);
+      border-radius: 3px;
+    }
+
+    .duality-card.missionario .duality-tag {
+      color: var(--teal-bright);
+      border-color: rgba(26,150,176,0.4);
+      text-shadow: 0 0 10px var(--teal-glow);
+    }
+
+    .duality-question {
+      font-family: var(--serif-d);
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text-bright);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .duality-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    .duality-vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif-d);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-faint);
+    }
+
+    /* ═══════════════════ HORIZONTAL DIVIDER ═══════════════════ */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 56px 0 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-hi));
+    }
+
+    .divider::after {
+      background: linear-gradient(90deg, var(--border-hi), transparent);
+    }
+
+    .divider-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal-glow);
+    }
+
+    /* ═══════════════════ CLOSING ═══════════════════ */
+    .closing {
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .closing.visible { opacity: 1; transform: translateY(0); }
+
+    .sign-phrase {
+      font-family: var(--serif-d);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-bright);
+      margin-bottom: 28px;
+    }
+
+    .sign-name {
+      display: block;
+      font-family: var(--serif-d);
+      font-style: italic;
+      font-size: 4rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--teal);
+      text-shadow: 0 0 60px var(--teal-glow);
+      letter-spacing: -0.02em;
+    }
+
+    /* ═══════════════════ FOOTER ═══════════════════ */
+    .doc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 88px;
+      padding-top: 24px;
+      border-top: 1px solid var(--text-faint);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .doc-footer.visible { opacity: 1; }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .footer-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      border-radius: 4px;
+      opacity: 0.35;
+    }
+
+    .footer-name {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    .footer-note {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--text-faint);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    /* ═══════════════════ ANIMATIONS ═══════════════════ */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════ RESPONSIVE ═══════════════════ */
+    @media (max-width: 640px) {
+      html { font-size: 16px; }
+      .page { padding: 40px 24px 80px; }
+      .pull-quote { margin: 40px -8px; padding: 32px 28px; font-size: 1.45rem; }
+      .pull-quote.sm { font-size: 1.1rem; }
+      .section-highlight { margin: 56px -24px; padding: 48px 24px; }
+      .section-highlight .watermark { font-size: 18rem; }
+      .duality { grid-template-columns: 1fr; }
+      .duality-vs { padding: 8px 0; }
+      h2 { font-size: 1.45rem; }
+      .sign-name { font-size: 3rem; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      body::before, body::after { display: none; }
+      :root {
+        --bg: #fff; --text: #222; --text-bright: #000;
+        --text-dim: #555; --teal: #0C6B80;
+        --surface: #f5f5f5; --surface-up: #f0f0f0;
+        --border: #ccc; --border-hi: #aaa;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ════════════ HEADER ════════════ -->
+    <header class="doc-header">
+      <div class="brand">
+        <img src="somente logo vazado branco.png" alt="Dalton Lab" class="brand-logo">
+        <span class="brand-name">Dalton Lab</span>
+      </div>
+      <div class="doc-meta">
+        <span class="memo-number">MEMO #002</span>
+        <span class="memo-date">26.04.2026</span>
+      </div>
+    </header>
+
+    <!-- ════════════ MAIN CONTENT ════════════ -->
+    <main>
+
+      <!-- Opening -->
+      <div class="opening">
+        <p class="salutation">Time,</p>
+        <p>Quero dividir com vocês uma parte do que tem se passado na minha cabeça nas últimas semanas — não só decisões, mas o jeito de pensar por trás delas.</p>
+        <p>Primeiro, sobre estratégia. Boas estratégias não são criadas. São descobertas.</p>
+      </div>
+
+      <blockquote class="pull-quote" aria-label="Citação destaque">
+        "Boas estratégias não são criadas.<br>São descobertas."
+      </blockquote>
+
+      <div class="section-block">
+        <p>A ideia romântica de que o fundador acorda iluminado, vê o futuro com clareza e desce do alto do monte com o plano pronto é mito (acreditem). Não funciona assim.</p>
+        <p>Estratégia de verdade é uma combinação entre visão, planejamento, estrutura e execução, multiplicado por mutação e iteração. Ou seja, é muito mais complexo do que parece.</p>
+        <p>Mas, de forma simples, a gente parte de uma hipótese, testa, entende a resposta do mercado, e ajusta.</p>
+      </div>
+
+      <blockquote class="pull-quote sm">
+        "Quem não itera, fica pra trás.<br>Quem fica parado, na verdade está recuando."
+      </blockquote>
+
+      <div class="section-block">
+        <p>É por isso que tudo que construímos até aqui — conteúdo, presença, primeiros clientes, primeiros agentes, o meetup — não foi tentativa solta. Foi exatamente o que precisava acontecer pra que a gente descobrisse o caminho que está se revelando agora.</p>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="section-block">
+        <h2>O que ficou nítido nesta semana</h2>
+        <p>Empresas de um outro patamar começaram a chegar até a gente. Operações complexas, algumas listadas em bolsa, com diretoria e conselho na mesa. E elas estão nos escolhendo na frente de concorrentes que, em tese, parecem ser maiores e mais experientes.</p>
+        <p>O que se repete em todas essas conversas:</p>
+        <ul>
+          <li>Essas empresas não querem só "agentes de IA". Querem <strong>transformação agêntica</strong> — a tese que estamos construindo desde o primeiro dia.</li>
+          <li>Elas querem proximidade com os founders. Não querem uma agência; querem acesso e discussão estratégia de negócio.</li>
+          <li>Elas querem <strong>parceiro estratégico de longo prazo</strong>, não um fornecedor pontual.</li>
+        </ul>
+        <p>O posicionamento que vínhamos desenhando estava certo. O que faltava era o mercado validar. E isso está acontecendo.</p>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="section-block">
+        <h2>O foco está ficando mais claro</h2>
+        <p>Isso é importante: a direção não muda; ela ganha nitidez:</p>
+
+        <div class="emphasis-block">
+          <span class="emphasis-label">Foco principal no ICP enterprise.</span>
+          <p>Empresas com maturidade de negócio, operação grande e dor real para resolver. É onde a gente consegue entregar valor desproporcional, é onde seremos de fato remunerados pelo valor entregue, e é onde uma porta abre outra de forma contínua e estruturada.</p>
+        </div>
+
+        <div class="emphasis-block">
+          <span class="emphasis-label">O que fazer com a abordagem para PMEs?</span>
+          <p>Esse será um ponto de discussão nas próximas semanas. Talvez possamos atendê-los por uma trilha diferente: conteúdos, eventos abertos, formação. Vejo as PMEs como potenciais futuras enterprises — um fundo de investimentos que dará retorno em alguns anos. Enquanto isso, vamos construindo reputação em escala.</p>
+        </div>
+
+        <div class="emphasis-block">
+          <span class="emphasis-label">E o marketing?</span>
+          <p>Está chegando a hora de evoluirmos de volume para autoridade. Menos leads frios, mais meetups, mais palco, mais conteúdo de profundidade. Vejo nosso funil principal passando a ser mais presencial e relacional.</p>
+        </div>
+
+        <p>E isso puxa também nosso modelo de rentabilização. Vamos testar modelos atrelados a resultado: fee fixo combinado com variável de sucesso, valor por agente, redução de custo compartilhada no resultado. <strong>A gente ganha quando o cliente ganha.</strong></p>
+
+        <p>E tudo isso faz com que os founders precisem estar na rua o máximo possível. Almoços, jantares, reuniões, palestras. É aqui que o relacionamento está sendo construído e o acesso está sendo consolidado. Isso significa que precisamos evoluir nossa operação para rodar com autonomia — com agentes nossos trabalhando internamente.</p>
+      </div>
+
+      <!-- Section 3 — Highlighted -->
+      <section class="section-highlight">
+        <div class="watermark" aria-hidden="true">D</div>
+        <div class="section-block" style="margin-top: 0;">
+          <h2>Nosso maior cliente<br>se chama Dalton Lab</h2>
+          <p>Esse é o ponto mais importante desse memo, e o que eu mais quero que cada um leve daqui:</p>
+
+          <blockquote class="inner-quote" aria-label="Ponto central">
+            "O nosso primeiro e mais importante<br>cliente somos nós mesmos."
+          </blockquote>
+
+          <p>A gente vende transformação agêntica. A gente vende a tese de que processos, pessoas e ferramentas de IA, nessa ordem, transformam empresas. Se a gente não consegue aplicar isso dentro de casa, não temos o direito de vender pra ninguém.</p>
+
+          <p>E aqui vai um recado direto: isso não é responsabilidade do time de tecnologia. Não são "os devs que vão construir os agentes internos". Cada pessoa, em cada área — comercial, conteúdo, growth, operações, criação — é responsável por mapear seus próprios processos, identificar onde está o trabalho repetitivo, propor seus próprios agentes e automações, e fazer essa máquina rodar.</p>
+
+          <p><em>Casa de ferreiro com espeto de ferro.</em> Não dá pra a gente sentar com um cliente e falar sobre transformação agêntica enquanto, internamente, não conseguimos mostrar agentes e workflows de IA funcionando de forma estruturada em nível organizacional.</p>
+
+          <p>E quando essa máquina interna estiver girando bem, a gente vende com uma autoridade que ninguém vai ter como copiar — porque a gente vai estar <strong>mostrando, não contando.</strong></p>
+
+          <p><strong>Precisamos, mais do que nunca, ser o case 01 do nosso próprio negócio.</strong></p>
+
+          <p>Concretamente: a partir dessa semana, espero que cada área traga sempre que possível quais agentes e automações está construindo pra si mesma e o que ainda é dor não resolvida. Isso vai virar parte da nossa cadência.</p>
+
+          <p>Mas calma. Não vamos sair construindo de forma desordenada. Aqui, sim, espero que o time de tech seja proativo e um parceiro de negócio de todos na empresa. A missão? Eliminar gargalos operacionais. É um trabalho em conjunto. É um trabalho de time. E vamos juntos nisso.</p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <div class="section-block">
+        <h2>Sobre como a gente joga</h2>
+
+        <p>Um ponto importante aqui: a meta financeira do ano existe pra nos puxar. Ela é instrumento, não bússola. O objetivo é construir uma empresa que dure, que é referência em transformação agêntica, e que o cliente procura porque confia.</p>
+
+        <p>Existem dois jeitos de tocar uma empresa:</p>
+
+        <div class="duality">
+          <div class="duality-card mercenario">
+            <span class="duality-tag">Mercenário</span>
+            <p class="duality-question">"Quanto vou ganhar com isso?"</p>
+            <p class="duality-desc">Olha pro boleto do mês. Maximiza receita imediata. O resultado de curto prazo é a bússola.</p>
+          </div>
+          <div class="duality-vs">vs</div>
+          <div class="duality-card missionario">
+            <span class="duality-tag">Missionário</span>
+            <p class="duality-question">"Isso constrói o que estamos construindo?"</p>
+            <p class="duality-desc">Olha pra reputação, pra relação, pra próxima porta que se abre, pra estratégia de longo prazo.</p>
+          </div>
+        </div>
+
+        <p>A gente quer construir o Dalton Lab com missionários. Mais do que isso, a gente <em>precisa</em> construir o Dalton Lab assim.</p>
+
+        <p>Isso não significa trabalhar de graça — significa que reputação vale mais que faturamento apertado, que cases sólidos valem mais que volume, e que cada decisão passa pelo filtro: <em>isso constrói o Dalton Lab que queremos ter daqui a três anos?</em></p>
+
+        <p>É por isso que termos agentes internos ajudando todo mundo é muito mais importante que qualquer cliente. Pois somos o principal cliente. Um agente interno bem construído é vitrine para diversos clientes. <strong>Olhem com carinho para isso</strong> — pois estamos falando, talvez, do nosso principal ativo futuro.</p>
+      </div>
+
+      <!-- Section 5 — Closing -->
+      <div class="section-block">
+        <div class="divider"><div class="divider-dot"></div></div>
+        <h2 style="margin-top: 56px;">Pra fechar</h2>
+        <p>A estrada sempre foi essa. O que mudou é que agora enxergamos ela com muito mais nitidez, menos neblina, tempo claro e asfalto bom — e o mercado está confirmando isso.</p>
+        <p>As próximas semanas são de execução afiada. E são de aplicarmos em nós mesmos, com seriedade, exatamente o que vendemos lá fora.</p>
+      </div>
+
+      <!-- Signature -->
+      <div class="closing">
+        <p class="sign-phrase">Vamos juntos.</p>
+        <span class="sign-name">Rodrigo</span>
+      </div>
+
+    </main>
+
+    <!-- ════════════ FOOTER ════════════ -->
+    <footer class="doc-footer">
+      <div class="footer-brand">
+        <img src="somente logo vazado branco.png" alt="" class="footer-logo" aria-hidden="true">
+        <span class="footer-name">Dalton Lab</span>
+      </div>
+      <div class="footer-note">
+        <span>Comunicação interna · Uso restrito</span><br>
+        <span>MEMO #002 · 26.04.2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Intersection Observer — triggers animations as elements scroll into view
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // Don't unobserve pull-quotes — keep them stable
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll(
+      '.section-block, .pull-quote, .emphasis-block, ul li, .duality, .closing, .doc-footer'
+    ).forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
