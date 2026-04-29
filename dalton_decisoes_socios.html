@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalton Lab — As Decisões Que Definiram Os Próximos 12 Meses</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+
+:root{
+  --bg:#050d1c;--bg2:#0a1628;--bg3:#0f1f3a;
+  --card:rgba(15,31,58,.7);--card-h:rgba(20,41,72,.9);
+  --bd:rgba(51,173,229,.12);--bd2:rgba(51,173,229,.3);
+  --t:#f0f9ff;--t2:#b6c7df;--t3:#6b7c95;
+  --c:#33ADE5;--c2:#5BC0F0;--cg:rgba(51,173,229,.15);
+  --g:#10b981;--gg:rgba(16,185,129,.15);
+  --p:#a78bfa;--pg:rgba(167,139,250,.15);
+  --grad:linear-gradient(135deg,#33ADE5,#5BC0F0);
+}
+
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0 0 auto 0;height:600px;background:radial-gradient(ellipse at top,var(--cg),transparent 70%);pointer-events:none;z-index:0}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* HEADER */
+header{padding:20px 0;border-bottom:1px solid var(--bd);background:rgba(5,13,28,.85);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100}
+.head{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.lm{width:36px;height:36px;display:block;border-radius:8px}
+.lt{font-weight:700;font-size:15px}
+.lt span{color:var(--t3);font-weight:400;margin-left:8px}
+.hmeta{font-size:13px;color:var(--t3)}
+.hmeta strong{color:var(--c);font-weight:500}
+
+/* HERO */
+.hero{padding:90px 0 40px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:var(--cg);border:1px solid var(--bd2);border-radius:999px;font-size:12px;font-weight:500;color:var(--c2);margin-bottom:24px;letter-spacing:.02em;text-transform:uppercase}
+.tag::before{content:'';width:6px;height:6px;background:var(--c);border-radius:50%;animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.4}}
+
+h1{font-size:clamp(36px,5.5vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:20px;background:linear-gradient(180deg,var(--t),var(--t2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--t2);max-width:780px;line-height:1.55}
+
+/* TL;DR */
+.tldr{margin-top:48px;padding:36px;background:linear-gradient(135deg,var(--cg),var(--card));border:1px solid var(--bd2);border-radius:20px;position:relative;overflow:hidden}
+.tldr::before{content:'';position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,var(--cg),transparent 60%);pointer-events:none}
+.tldr-tag{font-size:11px;font-weight:700;color:var(--c);letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px;position:relative}
+.tldr h3{font-size:22px;font-weight:700;margin-bottom:20px;letter-spacing:-.01em;position:relative}
+.tldr-list{list-style:none;padding:0;position:relative}
+.tldr-list li{padding:10px 0 10px 32px;position:relative;font-size:16px;color:var(--t);line-height:1.6;border-bottom:1px solid var(--bd)}
+.tldr-list li:last-child{border-bottom:0}
+.tldr-list li::before{content:'';position:absolute;left:8px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--cg)}
+.tldr-list strong{color:var(--c2)}
+
+/* SECTIONS */
+section{padding:64px 0;position:relative}
+.stag{display:inline-block;font-size:12px;font-weight:600;color:var(--c);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:14px;max-width:850px}
+.ssub{font-size:16px;color:var(--t2);max-width:760px;margin-bottom:36px;line-height:1.6}
+
+/* THE GAME */
+.game{padding:48px;background:var(--card);border:1px solid var(--bd);border-radius:20px}
+.game-q{font-size:13px;color:var(--c);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
+.game-a{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-bottom:20px}
+.game-a span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.game p{font-size:15px;color:var(--t2);line-height:1.7;max-width:780px}
+.game p+p{margin-top:14px}
+.game strong{color:var(--t)}
+
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.game-side{padding:24px;background:var(--bg2);border-radius:12px;border:1px solid var(--bd)}
+.game-side h4{font-size:13px;color:var(--c);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:10px}
+.game-side p{font-size:14px;color:var(--t2);line-height:1.6;margin:0}
+@media(max-width:768px){.game-grid{grid-template-columns:1fr}.game{padding:28px}}
+
+/* DECISIONS GROUPED */
+.dgroup{margin-bottom:40px}
+.dg-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--bd)}
+.dg-num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--bd2);color:var(--c);font-weight:800;font-size:15px}
+.dg-name{font-size:18px;font-weight:600;letter-spacing:-.01em}
+
+.decs{display:grid;gap:12px}
+.dec{padding:24px 28px;background:var(--card);border:1px solid var(--bd);border-radius:12px;border-left:3px solid;transition:all .3s}
+.dec:hover{background:var(--card-h);border-color:var(--bd2)}
+.dec.green{border-left-color:var(--g)}
+.dec.cyan{border-left-color:var(--c)}
+
+.dec-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.dec-name{font-size:17px;font-weight:700;letter-spacing:-.01em;flex:1;min-width:200px;line-height:1.3}
+.badge{display:inline-flex;padding:3px 10px;font-size:10px;font-weight:700;border-radius:6px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.b-validated{background:var(--gg);color:var(--g);border:1px solid rgba(16,185,129,.3)}
+.b-locked{background:var(--cg);color:var(--c);border:1px solid var(--bd2)}
+
+.dec-story{font-size:14.5px;color:var(--t2);line-height:1.65;margin-top:8px}
+.dec-story strong{color:var(--t)}
+.dec-story em{color:var(--c2);font-style:normal;font-weight:500}
+
+/* SPECIAL — STRATEGY */
+.strat-block{padding:28px;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;margin-top:14px}
+.strat-block h5{font-size:13px;color:var(--c);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:14px}
+.strat-row{display:flex;flex-wrap:wrap;gap:8px}
+.strat-pill{padding:10px 14px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;font-size:13px;color:var(--t2)}
+.strat-pill strong{color:var(--t);display:block;margin-bottom:2px}
+.strat-pill.chosen{background:var(--gg);border-color:rgba(16,185,129,.3)}
+.strat-pill.chosen strong{color:var(--g)}
+
+/* THE MAP */
+.themap{padding:40px;background:var(--card);border:1px solid var(--bd);border-radius:20px;position:relative;overflow:hidden}
+.map-intro{font-size:15px;color:var(--t2);line-height:1.6;margin-bottom:32px;max-width:720px}
+.map-intro strong{color:var(--t)}
+
+.map-tree{position:relative;padding-left:0}
+.map-anchor{padding:24px;background:linear-gradient(135deg,var(--cg),var(--card));border:2px solid var(--bd2);border-radius:14px;text-align:center;margin-bottom:30px;position:relative}
+.map-anchor::after{content:'↓';display:block;position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);color:var(--c);font-size:20px;font-weight:700}
+.map-anchor-tag{font-size:11px;color:var(--c);letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.map-anchor h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.map-anchor p{font-size:14px;color:var(--t2);max-width:600px;margin:0 auto}
+
+.map-branches{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:30px;position:relative}
+.map-branches::before{content:'↓';display:block;position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);color:var(--c);font-size:20px;font-weight:700}
+.map-branch{padding:20px;background:var(--bg2);border:1px solid var(--bd);border-radius:12px}
+.map-branch h4{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--c)}
+.map-branch ul{list-style:none;padding:0}
+.map-branch li{padding:6px 0 6px 16px;position:relative;font-size:13px;color:var(--t2);line-height:1.5}
+.map-branch li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:1px;background:var(--c)}
+
+.map-result{padding:20px 24px;background:var(--gg);border:1px solid rgba(16,185,129,.3);border-radius:12px;text-align:center}
+.map-result h4{font-size:15px;font-weight:700;color:var(--g);margin-bottom:6px}
+.map-result p{font-size:14px;color:var(--t2)}
+
+@media(max-width:768px){.map-branches{grid-template-columns:1fr}.themap{padding:24px}}
+
+/* IN PRACTICE */
+.practice{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pract{padding:28px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.pract-tag{font-size:11px;font-weight:700;color:var(--c);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.pract h4{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;line-height:1.3}
+.pract p{font-size:14px;color:var(--t2);line-height:1.6}
+.pract strong{color:var(--t)}
+@media(max-width:900px){.practice{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{padding:40px 0;border-top:1px solid var(--bd);margin-top:60px;background:var(--bg2)}
+.fg{display:flex;justify-content:center;align-items:center;text-align:center}
+footer p{font-size:13px;color:var(--t3);line-height:1.6}
+footer p+p{margin-top:6px}
+footer strong{color:var(--c);font-weight:600}
+
+@media(max-width:768px){.hero{padding:60px 0 24px}section{padding:48px 0}.tldr{padding:28px}.game-side{padding:18px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap head">
+<div class="logo"><img class="lm" src="data:image/png;base64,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" alt="Dalton Lab"><div class="lt">Dalton Lab <span>Decisões Estratégicas</span></div></div>
+<div class="hmeta"><strong>28.04.2026</strong></div>
+</div></header>
+
+<div class="wrap">
+
+<!-- HERO -->
+<section class="hero">
+<div class="tag">Documento Estratégico · Para os Sócios</div>
+<h1>O que <em>mudou</em> na Dalton Lab nos últimos 60 dias.</h1>
+<p class="lead">A Dalton Lab redesenhou sua oferta, posicionamento e modelo comercial. Esta é a consolidação das decisões que tomamos.</p>
+
+<!-- TL;DR -->
+<div class="tldr">
+<div class="tldr-tag">Se você só lê isso aqui</div>
+<h3>O resumo de tudo em 4 frases</h3>
+<ol class="tldr-list">
+<li>A Dalton Lab agora <strong>vende trabalho operado por agentes de IA</strong> — não vende software, não vende projeto. É um modelo recorrente, com cliente pagando por resultado mensurável.</li>
+<li>O perfil de cliente é <strong>empresa de R$200M a R$19B</strong>, atraída por relacionamento (conselheiros, sócios, advisors). Conteúdo público é multiplicador, não motor.</li>
+<li>A oferta tem <strong>2 produtos principais e 3 complementares</strong>. Master Fee mensal + valor por agente + variável atrelado a resultado. Validado pela Neogrid em 28/04/2026.</li>
+<li>Nos próximos 12 meses, somos generalistas por necessidade. Em <strong>outubro de 2026</strong>, escolhemos a vertical onde vamos ser referência.</li>
+</ol>
+</div>
+</section>
+
+<!-- THE GAME -->
+<section>
+<div class="stag">O Norte</div>
+<h2>Qual é o jogo que estamos jogando?</h2>
+<p class="ssub">Antes de qualquer decisão, o jogo. Entender isso muda como você lê tudo o que vem depois.</p>
+
+<div class="game">
+<div class="game-q">A pergunta que toda decisão responde</div>
+<div class="game-a">Como construímos uma empresa de <span>30-40 clientes premium</span> que opera o trabalho repetitivo dessas empresas com agentes de IA?</div>
+
+<p>Não estamos construindo uma software house que vende ferramenta. Não estamos construindo uma consultoria que vende projeto. Não estamos construindo uma agência que disputa preço com 7 outras.</p>
+<p>Estamos construindo uma <strong>nova categoria</strong>: empresas que vendem o resultado do trabalho — porque agentes de IA agora conseguem executar trabalho repetitivo com qualidade comparável a humanos. A Sequoia chama isso de "Service as a Software". É a maior categoria de software que vai surgir nos próximos 10 anos.</p>
+
+<div class="game-grid">
+<div class="game-side">
+<h4>O que NÃO somos</h4>
+<p>Software house. Consultoria. Agência. Fornecedor homologado. Empresa de varejo de IA com mil clientes pequenos.</p>
+</div>
+<div class="game-side">
+<h4>O que SOMOS</h4>
+<p>Parceiro estratégico de empresas Mid e Top-Enterprise para operar trabalho repetitivo do back-office com agentes de IA, sob governança humana.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DECISIONS -->
+<section>
+<div class="stag">As Decisões</div>
+<h2>13 decisões. 5 categorias. 7 já validadas em campo.</h2>
+<p class="ssub">Cada decisão tem um nome (não código). Quando uma referencia outra, citamos pelo nome. Cada uma vem com a história curta de por que escolhemos esse caminho.</p>
+
+<!-- CAT 1 -->
+<div class="dgroup">
+<div class="dg-head"><div class="dg-num">1</div><div class="dg-name">Tese e Posicionamento — o que vendemos</div></div>
+<div class="decs">
+
+<div class="dec green">
+<div class="dec-top"><div class="dec-name">Vendemos trabalho, não software</div><span class="badge b-validated">Validada · Neogrid</span></div>
+<p class="dec-story">Tínhamos 3 caminhos: virar software house de agentes (vender produto), virar consultoria de transformação (vender projeto), ou virar <em>Service as a Software</em> (vender o trabalho operado pelos agentes). Escolhemos o terceiro — alinhado à tese da Sequoia (mar/2026) e validado por <strong>Bruno (Neogrid), Robson (Access Stage) e Carol (Rumo)</strong>. No COMEX da Neogrid em 28/04/2026: o conselho inteiro fechou com a gente nesse modelo.</p>
+</div>
+
+<div class="dec cyan">
+<div class="dec-top"><div class="dec-name">Categoria pública: Organizações Agênticas</div><span class="badge b-locked">Travada</span></div>
+<p class="dec-story">A categoria comercial é "Service as a Software" (vende). A categoria editorial é "Organizações Agênticas" (posiciona). São coisas diferentes. Livro, Web Summit, conteúdo público — tudo posiciona Rodrigo como autoridade da categoria editorial. Diferenciação clara vs. Distrito (generalista) e Big4 (consultoria).</p>
+</div>
+
+<div class="dec green">
+<div class="dec-top"><div class="dec-name">Parceiro estratégico, não fornecedor</div><span class="badge b-validated">Validada · Neogrid</span></div>
+<p class="dec-story">Bruno tentou enquadrar a Dalton Lab como uma das "8 agências homologadas". Recusamos. Posicionamos como camada estratégica que reporta para o C-level. Resultado: <strong>conselho inteiro brigando para definir por onde começar.</strong> Posicionamento autoral funciona — bloqueia comoditização e habilita preço premium.</p>
+</div>
+
+</div>
+</div>
+
+<!-- CAT 2 -->
+<div class="dgroup">
+<div class="dg-head"><div class="dg-num">2</div><div class="dg-name">Cliente e Mercado — para quem vendemos</div></div>
+<div class="decs">
+
+<div class="dec green">
+<div class="dec-top"><div class="dec-name">Cliente-alvo: empresas de R$200M a R$19B</div><span class="badge b-validated">Validada · Neogrid</span></div>
+<p class="dec-story">Não é PME (R$10-50M, ticket pequeno, ciclo curto, churn alto). Não é só Tier 1 (>R$1B, ciclo longo, poucos deals). É o meio: Mid e Top-Enterprise. Confirmado por Neogrid (R$274M), MakeOne (R$200M), Access Stage (R$300M), Rumo (R$19B). <em>Descoberta nova:</em> empresa de capital aberto justifica Master Fee 2-3x maior que privada do mesmo porte — criamos sub-tier "Mid-Enterprise Listed".</p>
+</div>
+
+<div class="dec green">
+<div class="dec-top"><div class="dec-name">Atração via rede de conselheiros e parceiros</div><span class="badge b-validated">Validada · Neogrid</span></div>
+<p class="dec-story">Empresa enterprise não compra via funil de marketing — compra via referência. Robson (conselheiro Neogrid) abriu a porta E confirmou o fechamento ("os caras estão brigando para ver por onde começar"). Conteúdo público é amplificador de marca, não motor de vendas.</p>
+</div>
+
+<div class="dec cyan">
+<div class="dec-top"><div class="dec-name">Vertical Champion: gate em Outubro/2026</div><span class="badge b-locked">Travada</span></div>
+<p class="dec-story">Hoje temos 4 prospects em 4 setores diferentes. Recusar 3 hoje seria perder receita crítica. Mas multi-vertical permanente trava valuation. Decisão de timing: <strong>seguimos generalistas até outubro/2026, depois escolhemos a vertical com mais tração e focamos 70% do esforço comercial nela.</strong> Sem essa data, o foco nunca acontece.</p>
+</div>
+
+</div>
+</div>
+
+<!-- CAT 3 -->
+<div class="dgroup">
+<div class="dg-head"><div class="dg-num">3</div><div class="dg-name">Produto — o que entregamos</div></div>
+<div class="decs">
+
+<div class="dec cyan">
+<div class="dec-top"><div class="dec-name">Esteira: 2 produtos principais + 3 complementos</div><span class="badge b-locked">Travada</span></div>
+<p class="dec-story">Sprint Agêntico (entrada de validação, 60-90 dias, preço fechado). Operação Agêntica (recorrente anual, com Master Fee + agentes + variável). Mais 3 complementos modulares: Cultura, Processos e Liderança Agêntica. Cobre os três pilares (processos → pessoas → ferramentas) sem complexidade desnecessária.</p>
+</div>
+
+<div class="dec green">
+<div class="dec-top"><div class="dec-name">Sprint não é obrigatório — Operação direta possível</div><span class="badge b-validated">Validada · Neogrid</span></div>
+<p class="dec-story">A Neogrid <strong>recusou POC explicitamente</strong>. Já fez assessment próprio, quer entrar direto na Operação. Cliente maduro pula o Sprint — caminho premium. Cliente em validação faz Sprint primeiro. Nunca forçamos o caminho longo em quem já fez a lição.</p>
+</div>
+
+<div class="dec cyan">
+<div class="dec-top"><div class="dec-name">Diagnóstico: humano agora, agêntico em 6-12 meses</div><span class="badge b-locked">Travada</span></div>
+<p class="dec-story">O diagnóstico é faseado. Começa com <strong>14 dias de imersão humana</strong> — entrevistas com lideranças, mapeamento de processos, identificação de gargalos — entregando o <em>Mapa Agêntico v0</em>. Esse trabalho é feito por sêniores da Dalton Lab dentro do cliente, com metodologia proprietária. Em paralelo, construímos o agente diagnosticador autônomo: a meta de 6-12 meses é que o próprio agente passe a rodar diagnóstico contínuo dentro da operação do cliente, identificando novas oportunidades de automação a cada trimestre. Promessa fixa, entrega clara, evolução visível — não vendemos tecnologia que ainda não opera.</p>
+</div>
+
+</div>
+</div>
+
+<!-- CAT 4 -->
+<div class="dgroup">
+<div class="dg-head"><div class="dg-num">4</div><div class="dg-name">Pricing — como cobramos</div></div>
+<div class="decs">
+
+<div class="dec green">
+<div class="dec-top"><div class="dec-name">Master Fee + Por Agente + Variável</div><span class="badge b-validated">Validada · Neogrid</span></div>
+<p class="dec-story">Três componentes. <strong>Master Fee mensal</strong> é o acesso à Dalton Lab — escala com porte do cliente (Mid privada R$ 10-18k, Mid-Enterprise Listed R$ 35-50k, Top-Enterprise R$ 25-60k). <strong>Por agente em produção</strong> é fixo (R$ 8-15k, complexidade define). <strong>Variável</strong> é o success-based caso a caso. Empresa de capital aberto sustenta Master Fee 2-3x maior que privada do mesmo porte — daí o tier "Mid-Enterprise Listed".</p>
+</div>
+
+<div class="dec green">
+<div class="dec-top"><div class="dec-name">Variável obrigatório em todo agente</div><span class="badge b-validated">Validada · Neogrid</span></div>
+<p class="dec-story">Bruno pediu explicitamente: "se vocês entregam valor, capturem valor". Variável de 10-30% sobre saving gerado, com cap negociado por agente, em conjunto com gestor responsável. Alinha incentivos sem expor caixa em cenário ruim. Sprint é exceção (pagamento 50/50 milestone, sem variável).</p>
+</div>
+
+<div class="dec cyan">
+<div class="dec-top"><div class="dec-name">Token, infra e modelo: tudo embutido no fee</div><span class="badge b-locked">Travada</span></div>
+<p class="dec-story">Cliente paga fee fixo previsível. Otimização técnica é nosso problema. Procurement enterprise odeia custos abertos — esse modelo destrava o procurement deles. E nos protege: se modelo cair de preço (acontece toda semana), capturamos a margem. OS (Dalton Lab Operating System) também embutido.</p>
+</div>
+
+</div>
+</div>
+
+<!-- CAT 5 -->
+<div class="dgroup">
+<div class="dg-head"><div class="dg-num">5</div><div class="dg-name">Estratégia comercial — como crescemos</div></div>
+<div class="decs">
+
+<div class="dec cyan">
+<div class="dec-top"><div class="dec-name">Estratégia: Flywheel Conservador (próximos 12 meses)</div><span class="badge b-locked">Travada</span></div>
+<p class="dec-story">Tínhamos 3 caminhos: <em>conservador</em> (garantias moderadas, baixo capital de reserva, 8-10 contas/ano), <em>agressivo</em> (garantia integral de devolução, exige R$3-5M de reserva, 12-18 contas/ano), <em>radical</em> (70% performance, exige R$5M+ de capital, 4-6 contas grandes/ano). Escolhemos o conservador para os primeiros 12 meses — preserva caixa, sustenta crescimento orgânico, valida o motor antes de acelerar. Revisamos em Q4/2026.</p>
+<div class="strat-block">
+<h5>As 3 estratégias avaliadas</h5>
+<div class="strat-row">
+<div class="strat-pill chosen"><strong>★ Flywheel Conservador</strong>Capital baixo · 8-10 contas/12m</div>
+<div class="strat-pill"><strong>Win-Money-Back Agressivo</strong>Reserva R$3-5M · adiada</div>
+<div class="strat-pill"><strong>Performance-Heavy</strong>Capital R$5M+ · 18-24m</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- THE MAP -->
+<section>
+<div class="stag">Como tudo se conecta</div>
+<h2>O mapa em uma página.</h2>
+<p class="ssub">Toda decisão se conecta a uma âncora central. Mude a âncora, todas as outras desmontam. Aqui está como cada peça depende das anteriores.</p>
+
+<div class="themap">
+<p class="map-intro">A âncora de todo o sistema é <strong>"Vendemos trabalho, não software"</strong>. Se essa peça muda, tudo o resto cai. Aqui está a cadeia visual:</p>
+
+<div class="map-tree">
+
+<div class="map-anchor">
+<div class="map-anchor-tag">Âncora 1 · Tese</div>
+<h3>Vendemos trabalho operado por agentes</h3>
+<p>Não vendemos software. Não vendemos projeto. Vendemos resultado.</p>
+</div>
+
+<div class="map-branches">
+<div class="map-branch">
+<h4>Habilita o pricing</h4>
+<ul>
+<li>Master Fee + agente + variável</li>
+<li>Variável success-based como base</li>
+<li>Token e infra embutidos</li>
+</ul>
+</div>
+<div class="map-branch">
+<h4>Habilita o produto</h4>
+<ul>
+<li>Esteira de 2 + 3 produtos</li>
+<li>Sprint não obrigatório</li>
+<li>Diagnóstico humano → agêntico</li>
+</ul>
+</div>
+<div class="map-branch">
+<h4>Habilita o GTM</h4>
+<ul>
+<li>Cliente Mid e Top-Enterprise</li>
+<li>Atração via rede de parceiros</li>
+<li>Flywheel Conservador</li>
+</ul>
+</div>
+<div class="map-branch">
+<h4>Habilita o posicionamento</h4>
+<ul>
+<li>Categoria editorial Organizações Agênticas</li>
+<li>Parceiro estratégico, não fornecedor</li>
+<li>Vertical Champion em outubro/26</li>
+</ul>
+</div>
+</div>
+
+<div class="map-result">
+<h4>Resultado: cada decisão reforça a anterior</h4>
+<p>Coerência completa entre tese, produto, pricing, GTM e posicionamento. Mexer em qualquer ponto exige revisar todo o conjunto.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- IN PRACTICE -->
+<section>
+<div class="stag">O que muda na prática</div>
+<h2>Como isso afeta o dia a dia da Dalton Lab.</h2>
+<p class="ssub">Não é só estratégia no papel. Cada decisão muda como vendemos, comunicamos e contratamos.</p>
+
+<div class="practice">
+
+<div class="pract">
+<div class="pract-tag">Como vendemos</div>
+<h4>Foco em 30-40 clientes premium, não 1000</h4>
+<p>Discovery call passa a qualificar perfil enterprise. Proposta vira 8-10 páginas profissionais (não 2-3 informais). Pricing parte de Master Fee R$ 10-50k + agentes — não mais propostas de R$ 5-15k pontuais. <strong>Volume de propostas cai. Qualidade e ticket sobem.</strong></p>
+</div>
+
+<div class="pract">
+<div class="pract-tag">Como comunicamos</div>
+<h4>Rodrigo é o porta-voz da categoria editorial</h4>
+<p>Conteúdo do Rodrigo (LinkedIn, vídeos, livro) constrói "Organizações Agênticas" como categoria. Conteúdo institucional Dalton Lab mostra cases. Marcelo, Júlio, Dalton Lab têm vozes complementares. Volume de conteúdo é multiplicador da rede de parceiros, não substituto dela.</p>
+</div>
+
+<div class="pract">
+<div class="pract-tag">Como contratamos</div>
+<h4>A Dalton Lab é seu próprio caso de uso</h4>
+<p>Antes de pensar em contratar, perguntamos: <em>isso pode rodar com agente?</em> Back-office interno (financeiro, jurídico, RH operacional, suporte, processos administrativos) é <strong>automatizado primeiro, contratado depois</strong>. Headcount humano fica reservado para funções estratégicas e de alto nível — pessoas sêniores que orquestram, decidem e operam o que ainda não pode ser delegado a agentes. <strong>Somos a prova viva da tese que vendemos.</strong></p>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<footer>
+<div class="wrap fg">
+<p><strong>Dalton Lab Strategy</strong> · Decisões Estratégicas · 28.04.2026 · Documento confidencial dos sócios</p>
+</div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}}),{threshold:.08});
+document.querySelectorAll('.dec,.dgroup,.pract,.tldr,.game,.themap,.map-anchor,.map-branch').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .6s,transform .6s';obs.observe(el)});
+</script>
+
+</body>
+</html>
