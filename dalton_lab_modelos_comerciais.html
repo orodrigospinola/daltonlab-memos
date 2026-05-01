@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos Comerciais · Dalton Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a1628;
+  --bg-card: #0f1d33;
+  --bg-elevated: #142745;
+  --cyan: #33ADE5;
+  --cyan-dim: #1a5a7a;
+  --purple: #A855F7;
+  --purple-dim: #5a2d80;
+  --text: #e8eef5;
+  --text-dim: #8ba3bd;
+  --text-muted: #5d7896;
+  --border: #1e3556;
+  --display: 'Cormorant Garamond', serif;
+  --body: 'Manrope', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.6;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(51, 173, 229, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(168, 85, 247, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #0a1628 0%, #0d1b32 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.grid-pattern {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(51, 173, 229, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 173, 229, 0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  margin-bottom: 28px;
+}
+
+.logo svg {
+  height: 64px;
+  width: auto;
+  filter: drop-shadow(0 0 16px rgba(51, 173, 229, 0.25));
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--cyan);
+  font-weight: 400;
+}
+
+.header p {
+  font-size: 16px;
+  color: var(--text-dim);
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+section { margin-bottom: 80px; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.section-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--cyan);
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+  max-width: 720px;
+}
+
+h2 em { font-style: italic; color: var(--cyan); }
+
+.section-intro {
+  font-size: 16px;
+  color: var(--text-dim);
+  max-width: 680px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.principle {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  transition: all 0.3s ease;
+}
+
+.principle:hover {
+  border-color: var(--cyan-dim);
+  transform: translateY(-2px);
+}
+
+.principle-number {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--cyan);
+  line-height: 0.8;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.principle h4 {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.principle p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .paths { grid-template-columns: 1fr; }
+}
+
+.path {
+  background: var(--bg-card);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.path-a { border-top: 3px solid var(--cyan); }
+.path-b { border-top: 3px solid var(--purple); }
+
+.path-header {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.path-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.path-a .path-tag {
+  color: var(--cyan);
+  background: rgba(51, 173, 229, 0.1);
+  border: 1px solid var(--cyan-dim);
+}
+
+.path-b .path-tag {
+  color: var(--purple);
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid var(--purple-dim);
+}
+
+.path h3 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.path-subtitle {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.path-body { padding: 28px; }
+
+.path-section { margin-bottom: 26px; }
+.path-section:last-child { margin-bottom: 0; }
+
+.path-section-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.path-section h4 {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.path-section p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+.path-list {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.path-list li {
+  font-size: 12px;
+  color: var(--text-dim);
+  padding: 5px 0 5px 20px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.path-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.path-b .path-list li::before { color: var(--purple); }
+
+.example {
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+  padding: 22px;
+  margin-top: 18px;
+}
+
+.path-b .example { border-left-color: var(--purple); }
+
+.example-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 14px;
+}
+
+.path-b .example-label { color: var(--purple); }
+
+.example-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+}
+
+.example-row:last-child {
+  border-bottom: none;
+  padding-top: 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.example-row .label-text { color: var(--text-dim); }
+
+.example-row .value {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.example-row.total .value {
+  color: var(--cyan);
+  font-size: 15px;
+}
+
+.path-b .example-row.total .value { color: var(--purple); }
+
+.comparison {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 28px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) { .compare-grid { font-size: 12px; } }
+
+.compare-grid > div {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-grid > div:nth-child(3n+1) {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.compare-grid > div:nth-child(3n+2) {
+  color: var(--cyan);
+  font-weight: 500;
+  text-align: center;
+}
+
+.compare-grid > div:nth-child(3n) {
+  color: var(--purple);
+  font-weight: 500;
+  text-align: center;
+}
+
+.compare-header {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted) !important;
+  background: var(--bg-elevated);
+}
+
+.callout {
+  background: linear-gradient(135deg, rgba(51, 173, 229, 0.06) 0%, rgba(168, 85, 247, 0.04) 100%);
+  border: 1px solid var(--cyan-dim);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-top: 16px;
+  position: relative;
+}
+
+.callout::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 100%);
+  border-radius: 12px 12px 0 0;
+}
+
+.callout-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.callout p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.callout strong { color: var(--cyan); font-weight: 600; }
+
+.footer {
+  padding-top: 48px;
+  margin-top: 80px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.footer p { margin-bottom: 6px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header, section { animation: fadeUp 0.6s ease-out; }
+
+@media (max-width: 600px) {
+  .container { padding: 32px 20px; }
+  .principles { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="grid-pattern"></div>
+
+<div class="container">
+
+<header class="header">
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1080" role="img" aria-label="Dalton Lab">
+      <defs>
+        <style>.dl-cls-1{fill:#010a18;stroke:url(#dl-grad);stroke-miterlimit:10;stroke-width:9.34px}.dl-cls-2{fill:#dfe9ea}</style>
+        <linearGradient id="dl-grad" x1="179.79" y1="445.93" x2="926.2" y2="445.93" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#157e9c"/><stop offset=".39" stop-color="#0d5f72"/><stop offset=".72" stop-color="#208ea0"/><stop offset="1" stop-color="#0d5f72"/>
+        </linearGradient>
+      </defs>
+      <rect class="dl-cls-1" x="184.46" y="77.4" width="737.07" height="737.07" rx="95.33" ry="95.33"/>
+      <g>
+        <path class="dl-cls-2" d="M218.67,898.85h-34.21v78.25h34.21c25.38,0,42.7-15.65,42.7-39.12s-17.33-39.12-42.7-39.12ZM217.99,964.81h-19v-53.66h19c17.44,0,28.73,10.62,28.73,26.83s-11.29,26.83-28.73,26.83Z"/>
+        <path class="dl-cls-2" d="M299.82,898.85l-35.21,78.25h14.98l7.71-18.11h39.12l7.83,18.11h15.2l-35.32-78.25h-14.31ZM292.21,947.59l14.64-34.21,14.76,34.21h-29.4Z"/>
+        <polygon class="dl-cls-2" points="373.93 898.85 359.39 898.85 359.39 977.1 414.84 977.1 414.84 964.81 373.93 964.81 373.93 898.85"/>
+        <polygon class="dl-cls-2" points="409.02 911.15 434.96 911.15 434.96 977.1 449.49 977.1 449.49 911.15 475.42 911.15 475.42 898.85 409.02 898.85 409.02 911.15"/>
+        <path class="dl-cls-2" d="M521.81,897.74c-24.26,0-42.14,17.1-42.14,40.24s17.88,40.24,42.14,40.24,42.14-16.99,42.14-40.24-17.88-40.24-42.14-40.24ZM521.81,965.48c-15.76,0-27.5-11.51-27.5-27.5s11.74-27.5,27.5-27.5,27.5,11.51,27.5,27.5-11.74,27.5-27.5,27.5Z"/>
+        <polygon class="dl-cls-2" points="634.49 951.84 591.34 898.85 579.38 898.85 579.38 977.1 593.8 977.1 593.8 924.12 636.94 977.1 648.9 977.1 648.9 898.85 634.49 898.85 634.49 951.84"/>
+        <polygon class="dl-cls-2" points="715.3 898.85 700.77 898.85 700.77 977.1 756.21 977.1 756.21 964.81 715.3 964.81 715.3 898.85"/>
+        <path class="dl-cls-2" d="M792.43,898.85l-35.21,78.25h14.98l7.71-18.11h39.12l7.83,18.11h15.2l-35.32-78.25h-14.31ZM784.82,947.59l14.64-34.21,14.76,34.21h-29.4Z"/>
+        <path class="dl-cls-2" d="M907.45,936.41c6.04-3.24,10.06-9.17,10.06-17.21,0-12.41-10.06-20.34-28.84-20.34h-36.67v78.25h38.9c20.12,0,30.63-7.82,30.63-21.24,0-10.17-5.7-16.77-14.08-19.45ZM866.53,910.26h20.57c10.06,0,15.76,3.58,15.76,10.84s-5.7,10.73-15.76,10.73h-20.57v-21.57ZM890.01,965.7h-23.48v-22.58h23.48c10.96,0,16.88,3.47,16.88,11.29s-5.92,11.29-16.88,11.29Z"/>
+      </g>
+      <path class="dl-cls-2" d="M738.38,446.37c0,39.8-11.13,76.99-30.46,108.65-4.29,7.02-8.97,13.78-14.05,20.23-34.54,43.97-86.36,73.73-145.22,79.07h-181.05v-79.07h161.96c25.51,0,49.3-7.42,69.31-20.23,35.72-22.88,59.41-62.92,59.41-108.49,0-56.29-36.14-104.15-86.49-121.63-13.23-4.6-27.43-7.09-42.23-7.09h-82.88v145.73l-33.78,37.43-45.3,50.2V237.56h161.96c35.71,0,69.32,8.96,98.71,24.77,25.62,13.76,48.04,32.73,65.83,55.48,27.74,35.44,44.27,80.07,44.27,128.56Z"/>
+    </svg>
+  </div>
+  <div class="eyebrow">Documento Estratégico Interno · Confidencial</div>
+  <h1>Modelos Comerciais para <em>parcerias</em> enterprise</h1>
+  <p>Estrutura comercial para clientes Mid e Top-Enterprise. Define os princípios fundamentais e os dois caminhos disponíveis para precificação de longo prazo.</p>
+</header>
+
+<section>
+  <div class="section-label">01 · Princípios fundamentais</div>
+  <h2>Sete regras <em>não-negociáveis</em></h2>
+  <p class="section-intro">Filtros que validam ou descartam qualquer proposta comercial Dalton Lab. Toda estrutura de precificação precisa atender aos sete.</p>
+
+  <div class="principles">
+    <div class="principle">
+      <div class="principle-number">01</div>
+      <h4>Risco custa mais</h4>
+      <p>Modelo de risco compartilhado precisa pagar mais que modelo padrão. Upside compensa incerteza.</p>
+    </div>
+
+    <div class="principle">
+      <div class="principle-number">02</div>
+      <h4>Flat fee por agente nunca</h4>
+      <p>Cobrar fixo por agente joga contra crescimento. Cliente trava em poucos agentes para não pagar mais.</p>
+    </div>
+
+    <div class="principle">
+      <div class="principle-number">03</div>
+      <h4>IP custa</h4>
+      <p>Cliente quer ser dono dos agentes? Paga. Não atingiu sucesso mínimo? Dalton Lab leva tudo embora.</p>
+    </div>
+
+    <div class="principle">
+      <div class="principle-number">04</div>
+      <h4>Capturar além de saving</h4>
+      <p>Hard savings são finitos. Produtividade e novas linhas de receita são onde o ganho real está em médio prazo.</p>
+    </div>
+
+    <div class="principle">
+      <div class="principle-number">05</div>
+      <h4>Relação tem horizonte</h4>
+      <p>Cada ganho incremental é mais difícil que o anterior. Engajamentos sequenciais esticam a relação.</p>
+    </div>
+
+    <div class="principle">
+      <div class="principle-number">06</div>
+      <h4>Caixa para sustentar vendas</h4>
+      <p>Sem dinheiro entrando, time comercial trava. Componente fixo é estrutural, não opcional.</p>
+    </div>
+
+    <div class="principle">
+      <div class="principle-number">07</div>
+      <h4>Cliente com skin in the game</h4>
+      <p>Sem pagar e sem risco, cliente não tem commitment. Fixo + cláusula de IP é o equivalente ao retainer.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">02 · Os dois caminhos</div>
+  <h2>Modelos que respeitam <em>todos</em> os princípios</h2>
+  <p class="section-intro">Apresentar os dois ao cliente. Cliente que aceita risco vai pro Caminho A. Cliente que prefere previsibilidade vai pro Caminho B.</p>
+
+  <div class="paths">
+
+    <article class="path path-a">
+      <div class="path-header">
+        <span class="path-tag">Caminho A</span>
+        <h3>Risco Compartilhado</h3>
+        <p class="path-subtitle">Performance-Based · Para clientes que querem upside conjunto</p>
+      </div>
+
+      <div class="path-body">
+
+        <div class="path-section">
+          <div class="path-section-label">Componente 1</div>
+          <h4>Fixo Mínimo (descontável)</h4>
+          <p>Mensalidade que cobre apenas hard costs do time alocado. Sem margem. Descontável da Performance Fee no fim do trimestre.</p>
+          <ul class="path-list">
+            <li>Squad 2-3 pessoas + tech lead em comitê</li>
+            <li>Sem markup — adiantamento, não cobrança extra</li>
+          </ul>
+        </div>
+
+        <div class="path-section">
+          <div class="path-section-label">Componente 2</div>
+          <h4>Performance Fee Trimestral</h4>
+          <p>Apuração a cada 3 meses, anualizada, com baseline rolante. A cada trimestre o baseline sobe — só se cobra sobre ganho incremental novo.</p>
+          <ul class="path-list">
+            <li>Hard savings (OPEX/CAPEX reduzido)</li>
+            <li>Produtividade (delta receita/colaborador)</li>
+            <li>Novas receitas atribuíveis aos agentes</li>
+            <li>% decrescente por faixa de captura</li>
+          </ul>
+        </div>
+
+        <div class="path-section">
+          <div class="path-section-label">Componente 3</div>
+          <h4>Cláusula de IP</h4>
+          <p>Se Performance Fee acumulada em 12 meses não atingir <strong>3x o fixo pago no período</strong>, Dalton Lab leva agentes, plataforma e código embora.</p>
+          <ul class="path-list">
+            <li>Foi seu risco — Dalton Lab perde investimento</li>
+            <li>Foi sucesso — IP transfere conforme contrato</li>
+          </ul>
+        </div>
+
+        <div class="example">
+          <div class="example-label">Exemplo · Cliente com 8 agentes ativos · Trimestre</div>
+          <div class="example-row">
+            <span class="label-text">Fixo mensal × 3 meses</span>
+            <span class="value">R$ 180.000</span>
+          </div>
+          <div class="example-row">
+            <span class="label-text">Hard savings capturado</span>
+            <span class="value">R$ 320.000</span>
+          </div>
+          <div class="example-row">
+            <span class="label-text">Produtividade capturada</span>
+            <span class="value">R$ 180.000</span>
+          </div>
+          <div class="example-row">
+            <span class="label-text">Captura anualizada</span>
+            <span class="value">R$ 2.000.000</span>
+          </div>
+          <div class="example-row">
+            <span class="label-text">Performance Fee (12%)</span>
+            <span class="value">R$ 240.000</span>
+          </div>
+          <div class="example-row total">
+            <span class="label-text">Adicional ao fixo</span>
+            <span class="value">R$ 60.000</span>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <article class="path path-b">
+      <div class="path-header">
+        <span class="path-tag">Caminho B</span>
+        <h3>Previsibilidade Total</h3>
+        <p class="path-subtitle">Platform + Transacional · Para clientes que rejeitam risco</p>
+      </div>
+
+      <div class="path-body">
+
+        <div class="path-section">
+          <div class="path-section-label">Componente 1</div>
+          <h4>Platform Fee Mensal</h4>
+          <p>Assinatura do Dalton OS, suporte, governance, manutenção. Valor mais alto que o fixo do Caminho A, porque não tem upside via Performance Fee.</p>
+          <ul class="path-list">
+            <li>Acesso ao Dalton OS (orquestrador, telemetria)</li>
+            <li>Manutenção e evolução de agentes</li>
+            <li>SLAs contratuais, governance trimestral</li>
+          </ul>
+        </div>
+
+        <div class="path-section">
+          <div class="path-section-label">Componente 2</div>
+          <h4>Fee Transacional (estilo VTEX)</h4>
+          <p>Cobra por transação processada, não por agente. Cresce com uso real. Cliente que usa muito paga muito, quem usa pouco paga pouco.</p>
+          <ul class="path-list">
+            <li>Até 5K transações/mês: R$ 5,00 cada</li>
+            <li>5K-20K: R$ 3,00</li>
+            <li>20K-50K: R$ 1,50</li>
+            <li>Acima de 50K: R$ 0,50</li>
+          </ul>
+        </div>
+
+        <div class="path-section">
+          <div class="path-section-label">Componente 3</div>
+          <h4>IP incluído</h4>
+          <p>Como cliente paga mais e não corre risco, IP fica com ele. Dalton Lab mantém propriedade do Dalton OS — agentes ficam com o cliente.</p>
+        </div>
+
+        <div class="example">
+          <div class="example-label">Exemplo · Cliente com 8 agentes ativos · Mês típico</div>
+          <div class="example-row">
+            <span class="label-text">Platform Fee mensal</span>
+            <span class="value">R$ 35.000</span>
+          </div>
+          <div class="example-row">
+            <span class="label-text">5K transações × R$ 5,00</span>
+            <span class="value">R$ 25.000</span>
+          </div>
+          <div class="example-row">
+            <span class="label-text">10K transações × R$ 3,00</span>
+            <span class="value">R$ 30.000</span>
+          </div>
+          <div class="example-row">
+            <span class="label-text">5K transações × R$ 1,50</span>
+            <span class="value">R$ 7.500</span>
+          </div>
+          <div class="example-row total">
+            <span class="label-text">Total mensal</span>
+            <span class="value">R$ 97.500</span>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-label">03 · Comparativo</div>
+  <h2>Lado a <em>lado</em></h2>
+  <p class="section-intro">Como cada caminho responde aos critérios que importam.</p>
+
+  <div class="comparison">
+    <div class="compare-grid">
+      <div class="compare-header">Critério</div>
+      <div class="compare-header">Caminho A</div>
+      <div class="compare-header">Caminho B</div>
+
+      <div>Caixa previsível</div>
+      <div>Médio</div>
+      <div>Alto</div>
+
+      <div>Alinhamento ao resultado do cliente</div>
+      <div>Total</div>
+      <div>Parcial</div>
+
+      <div>Esforço operacional Dalton Lab</div>
+      <div>Alto (auditoria)</div>
+      <div>Baixo</div>
+
+      <div>Atratividade para CFO do cliente</div>
+      <div>Alta (paga sobre ganho)</div>
+      <div>Alta (orçamento previsível)</div>
+
+      <div>Upside de longo prazo</div>
+      <div>Alto</div>
+      <div>Estável</div>
+
+      <div>Risco principal</div>
+      <div>Cliente captura e chuta</div>
+      <div>Cliente migra para concorrente</div>
+
+      <div>Mecanismo de defesa</div>
+      <div>Cláusula de IP</div>
+      <div>Dependência de plataforma</div>
+
+      <div>Replicabilidade entre clientes</div>
+      <div>Alta</div>
+      <div>Muito alta</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">04 · Âncoras de aplicação</div>
+  <h2>Como <em>chegar</em> ao número certo</h2>
+  <p class="section-intro">Antes de propor qualquer modelo, baseline e fórmula precisam ser construídos em conjunto com o cliente. Sem régua acordada, sucesso vira briga.</p>
+
+  <div class="callout">
+    <div class="callout-label">Pré-venda</div>
+    <p>Definir baseline e regras de cálculo <strong>antes</strong> de colocar qualquer proposta na mesa, mesmo no modelo fixo. Assim o cliente não ancora ou escolhe para um lado com informação privilegiada.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Escopo restrito</div>
+    <p>Engajamento <strong>direcionado</strong>, não amplo. Uma área de cada vez. Engajamentos sequenciais esticam a relação — engajamento amplo captura saving rápido e mata o longo prazo.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Piso mínimo de IP</div>
+    <p>Sócios definem antes da proposta: qual o piso mínimo de Performance Fee acumulado no ano que justifica deixar o IP com o cliente. Sugestão: <strong>3x o fixo pago no período</strong>.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Dalton Lab · Documento Estratégico Interno</p>
+  <p style="opacity: 0.6;">Versão 1.0 · Maio 2026 · Confidencial</p>
+</footer>
+
+</div>
+</body>
+</html>
